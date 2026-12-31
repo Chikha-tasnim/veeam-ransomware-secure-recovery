@@ -33,7 +33,7 @@ I kept the backups on a separate disk (R:) so they stay safe even if the worksta
 2. Installed Veeam (NFR Premium), turned on malware detection, added a custom YARA rule, deployed the agent and created the backup job.
 3. Took a clean backup *before* doing anything — this is the trusted restore point.
 4. Ran the attack: AES-256 encryption of the files, the EICAR test file, and a ransom note. I noted the attack time as T0.
-5. Ran a second backup that captured the infected state (so now there are two restore points).
+5. Ran a second backup that captured the infected state (so now there are clean and infected restore points).
 6. Detection: the offline YARA scan flagged the infected restore point and confirmed the last clean one.
 7. Secure Restore from the clean point, then cleaned up the leftover artifacts.
 8. Measured the recovery (RTO / RPO) and checked the files against a SHA-256 baseline.
@@ -48,8 +48,8 @@ I kept the backups on a separate disk (R:) so they stay safe even if the worksta
 
 | Metric | Value | What it means |
 |---|---|---|
-| RPO | ~21h 49m | How much data I could have lost (last clean backup → attack) |
-| RTO (restore) | ~9 seconds | File-level restore, 0 errors |
+| RPO | ~1h 44m | How much data I could have lost (last clean backup → attack) |
+| RTO (restore) | ~10 seconds | File-level restore, 0 errors |
 | RTO (end-to-end) | ~25 min | From spotting it to a verified recovery |
 | Data loss | 0 | Fully recovered, no ransom paid |
 
