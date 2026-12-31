@@ -65,12 +65,10 @@ Veeam's signature scanner wants to download an up-to-date threat database from t
 - `03_attack_simulation.ps1` — the ransomware simulation (lab only)
 - `04_verify_and_containment.ps1` — verification and cleanup
 - `Lab_Ransomware.yar` — the offline detection rule
-- `Ransomware_Veeam_Report.docx` — full write-up
-- `Ransomware_Veeam_Presentation.pptx` — the slides I presented
 - the `.png` files — architecture, timeline and screenshots
 
 ## Author
 
-Tasnim Chikha — Cybersecurity Engineering, École Polytechnique de Sousse (2026).
+Tasnim Chikha — Cybersecurity Engineering (2026).
 
 Licensed under MIT. This is an academic project.
